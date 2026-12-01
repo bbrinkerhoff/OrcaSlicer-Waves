@@ -583,10 +583,11 @@ void append_zig_zag_front_levels(ExtrusionPaths               &overhang_region,
         if (d_flip < d_keep)
             front.reverse();
         const Polyline3 front3(front);
+        Points3 &dst = current.polyline.points;
         if (current.last_point() == front.first_point())
-            current.polyline.append(front3.points.begin() + 1, front3.points.end());
+            dst.insert(dst.end(), front3.points.begin() + 1, front3.points.end());
         else
-            current.polyline.append(front3.points.begin(), front3.points.end());
+            dst.insert(dst.end(), front3.points.begin(), front3.points.end());
     };
 
     std::function<void(size_t, size_t, bool)> follow_branch = [&](size_t level_idx, size_t front_idx, bool reverse_front) {
